@@ -3,17 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To Upper Case</title>
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coding Programs</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
-        body { height: 100vh; background: url('https://i.pinimg.com/originals/4f/d3/0e/4fd30efd8301e3551a3a63da0d9c4d88.gif') no-repeat center center/cover;
+        body { height: 100vh; background: url('https://cdnb.artstation.com/p/assets/images/images/058/489/579/original/moises-dimas-dawn-riding.gif?1674268261') no-repeat center center/cover;
             display: flex; align-items: center; justify-content: center; text-align: center; color: white; position: relative;}
         .container { max-width: 800px; margin: 0 auto; }
 
@@ -25,7 +19,8 @@
         .program input { display: block; width: 100%; max-width: 300px; padding: 12px; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
         .program button { display: block; width: 100%; max-width: 200px; padding: 12px; margin: 10px auto; background: #4CAF50; color: white; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer; transition: background 0.3s; }
         .program button:hover { background: #45a049; }
-        .program .result { margin-top: 20px; padding: 15px; background: #000000; border: 1px solid #4CAF50; border-radius: 5px; text-align: center; font-weight: bold; min-height: 20px; display: none; }
+        .program .result { margin-top: 20px; padding: 15px; background: #000000; border: 1px solid #000000; border-radius: 5px; text-align: center; font-weight: bold; min-height: 20px; color: white; }
+        .program .error { margin-top: 20px; padding: 15px; background: #ffebee; border: 1px solid #f44336; border-radius: 5px; text-align: center; font-weight: bold; color: #c62828; }
         .program .formula { text-align: center; margin-top: 10px; font-size: 0.9rem; color: #666; font-style: italic; }
 
         .sidebar-nav {
@@ -104,7 +99,7 @@
     </style>
 </head>
 <body>
-        <nav class="sidebar-nav" id="sidebarNav" role="navigation" aria-label="Main navigation">
+    <nav class="sidebar-nav" id="sidebarNav" role="navigation" aria-label="Main navigation">
         <ul class="nav-menu">
             <li><a href="/" class="nav-link">Home</a></li>
             <li><a href="/ToUppercase" class="nav-link">To Uppercase</a></li>
@@ -118,33 +113,28 @@
     </button>
 
     <div class="nav-overlay" id="navOverlay"></div>
+
     <div class="container">
         <h1>Coding Programs</h1>
-
         <div class="program">
             <h2>Area of a Triangle</h2>
-            <form id="triangleForm">
-                <input type="number" id="base" placeholder="Enter base length (e.g., 10)" step="0.01" min="0" required>
-                <input type="number" id="height" placeholder="Enter height (e.g., 5)" step="0.01" min="0" required>
+            {% if not result and not error %}
+            <form method="POST">
+                <input type="number" name="base" placeholder="Enter base (e.g., 10)" step="0.01" min="0" required>
+                <input type="number" name="height" placeholder="Enter height (e.g., 5)" step="0.01" min="0" required>
                 <button type="submit">Calculate Area</button>
-                <div class="result" id="triangleResult"></div>
             </form>
             <div class="formula">Formula: (1/2) × base × height</div>
+            {% elif result %}
+            <div class="result">Area of Triangle: {{ result }} square units</div>
+            <div class="formula">Formula: (1/2) × base × height</div>
+            {% else %}
+            <div class="error">{{ error }}</div>
+            <div class="formula">Formula: (1/2) × base × height</div>
+            {% endif %}
         </div>
-    </div>
 
     <script>
-        document.getElementById('triangleForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const base = parseFloat(document.getElementById('base').value);
-            const height = parseFloat(document.getElementById('height').value);
-            const area = 0.5 * base * height;
-            const resultDiv = document.getElementById('triangleResult');
-            resultDiv.textContent = `Area of Triangle: ${area.toFixed(2)} square units`;
-            resultDiv.style.display = 'block';
-        });
-
-                
         document.addEventListener('DOMContentLoaded', function() {
             const sidebar = document.getElementById('sidebarNav');
             const hamburgerBtn = document.getElementById('hamburgerBtn');

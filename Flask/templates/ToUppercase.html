@@ -19,7 +19,7 @@
         .program input { display: block; width: 100%; max-width: 300px; padding: 12px; margin: 10px auto; border: 1px solid #ddd; border-radius: 5px; font-size: 1rem; }
         .program button { display: block; width: 100%; max-width: 200px; padding: 12px; margin: 10px auto; background: #4CAF50; color: white; border: none; border-radius: 5px; font-size: 1rem; cursor: pointer; transition: background 0.3s; }
         .program button:hover { background: #45a049; }
-        .program .result { margin-top: 20px; padding: 15px; background: #000000; border: 1px solid #4CAF50; border-radius: 5px; text-align: center; font-weight: bold; min-height: 20px; display: none; }
+        .program .result { margin-top: 20px; padding: 15px; background: #000000; border: 1px solid #4CAF50; border-radius: 5px; text-align: center; font-weight: bold; min-height: 20px; color: white; }
         .program .formula { text-align: center; margin-top: 10px; font-size: 0.9rem; color: #666; font-style: italic; }
 
         .sidebar-nav {
@@ -117,24 +117,19 @@
 
         <div class="program">
             <h2>Change Letters to Uppercase</h2>
-            <form id="uppercaseForm">
-                <input type="text" id="inputText" placeholder="Enter text to convert (e.g., hello world)" required>
+            {% if not result %}
+            <form method="POST">
+                <input type="text" name="inputText" placeholder="Enter text to convert (e.g., hello world)" required>
                 <button type="submit">Convert to Uppercase</button>
-                <div class="result" id="uppercaseResult"></div>
             </form>
             <div class="formula">Converts the input text to all uppercase letters.</div>
+            {% else %}
+            <div class="result">Uppercase: {{ result }}</div>
+            <div class="formula">Converts the input text to all uppercase letters.</div>
+            {% endif %}
         </div>
     
 <script>
-        document.getElementById('uppercaseForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const input = document.getElementById('inputText').value;
-            const result = input.toUpperCase();
-            const resultDiv = document.getElementById('uppercaseResult');
-            resultDiv.textContent = `Uppercase: ${result}`;
-            resultDiv.style.display = 'block';
-        });
-        
         document.addEventListener('DOMContentLoaded', function() {
             const sidebar = document.getElementById('sidebarNav');
             const hamburgerBtn = document.getElementById('hamburgerBtn');
